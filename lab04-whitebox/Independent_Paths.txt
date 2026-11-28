@@ -1,0 +1,27 @@
+Independent Paths
+
+Path 1: 1 -> 2 -> 8
+Expected Result: Not eligible
+
+Path 2: 1 -> 3 -> 4 -> 8
+Expected Result: Distinction
+
+Path 3: 1 -> 3 -> 5 -> 6 -> 8
+Expected Result: Pass
+
+Path 4: 1 -> 3 -> 5 -> 7 -> 8
+Expected Result: Fail
+
+Test Cases
+
+TC-01: Marks = 85, Attendance = 74
+Expected Result: Not eligible
+
+TC-02: Marks = 80, Attendance = 75
+Expected Result: Distinction
+
+TC-03: Marks = 50, Attendance = 75
+Expected Result: Pass
+
+TC-04: Marks = 49, Attendance = 75
+Expected Result: Fail

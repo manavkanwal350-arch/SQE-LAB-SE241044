@@ -1,0 +1,18 @@
+Cyclomatic Complexity
+
+Total Nodes (N) = 8
+Total Edges (E) = 10
+Decision Nodes (P) = 3
+
+Method 1:
+V(G) = E - N + 2
+V(G) = 10 - 8 + 2
+V(G) = 4
+
+Method 2:
+V(G) = P + 1
+V(G) = 3 + 1
+V(G) = 4
+
+Both methods give the same result.
+The program has 4 independent paths.
