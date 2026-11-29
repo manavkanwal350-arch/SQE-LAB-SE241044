@@ -1,0 +1,13 @@
+Defect Description
+
+Test Case: TC-08
+Requirement: REQ-4
+
+Input: 50% discount on a total of 200.
+Expected Result: The discount should be accepted and the total should be 100.
+Actual Result: The program threw an IllegalArgumentException.
+
+Root Cause: The condition used >= 50 instead of > 50.
+Fix: Changed >= 50 to > 50.
+Retest Result: All 13 test cases passed.
+Status: Fixed.
