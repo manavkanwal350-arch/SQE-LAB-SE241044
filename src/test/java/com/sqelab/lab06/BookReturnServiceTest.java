@@ -1,0 +1,34 @@
+package com.sqelab.lab06;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+class BookReturnServiceTest {
+
+    /*
+     * Test Plan:
+     * 1. Book is marked as returned.
+     * 2. Late return generates a fine of Rs. 10 per day.
+     * 3. On-time return generates no fine or notification.
+     * 4. Negative days late throws an exception.
+     */
+
+    private final BookRepository repository =
+            mock(BookRepository.class);
+
+    private final FineService fineService =
+            mock(FineService.class);
+
+    private final NotificationService notifier =
+            mock(NotificationService.class);
+
+    private final BookReturnService service =
+            new BookReturnService(repository, fineService, notifier);
+
+    @Test
+    void bookIsMarkedAsReturned() {
+        service.returnBook("S1", "B1", 0);
+        verify(repository).markReturned("B1");
+    }
+}
