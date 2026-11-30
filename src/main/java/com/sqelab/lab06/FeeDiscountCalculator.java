@@ -10,14 +10,18 @@ public class FeeDiscountCalculator {
 
     public int calculateDiscount(int fee, boolean hasSibling) {
 
+        int rate = NO_DISCOUNT;
+
         if (fee >= HIGHER_FEE) {
-            return fee * HIGHER_RATE / 100;
+            rate = HIGHER_RATE;
+        } else if (fee >= MINIMUM_FEE) {
+            rate = STANDARD_RATE;
         }
 
-        if (fee >= MINIMUM_FEE) {
-            return fee * STANDARD_RATE / 100;
+        if (hasSibling) {
+            rate += 5;
         }
 
-        return NO_DISCOUNT;
+        return (int) ((long) fee * rate / 100);
     }
 }
