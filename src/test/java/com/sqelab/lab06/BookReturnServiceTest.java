@@ -2,6 +2,8 @@ package com.sqelab.lab06;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 class BookReturnServiceTest {
@@ -39,5 +41,13 @@ class BookReturnServiceTest {
         verify(repository).markReturned("B1");
         verify(fineService).addFine("S1", 30);
         verify(notifier).sendMessage(eq("S1"), anyString());
+   
+    }
+        @Test
+    void onTimeReturnGeneratesNoFineOrNotification() {
+        service.returnBook("S1", "B1", 0);
+
+        verify(repository).markReturned("B1");
+        verifyNoInteractions(fineService, notifier);
     }
 }
