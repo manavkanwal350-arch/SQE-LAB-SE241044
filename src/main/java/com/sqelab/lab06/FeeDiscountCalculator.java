@@ -7,6 +7,7 @@ public class FeeDiscountCalculator {
     private static final int HIGHER_FEE = 60000;
     private static final int STANDARD_RATE = 5;
     private static final int HIGHER_RATE = 10;
+    private static final int SIBLING_RATE = 5;
 
     public int calculateDiscount(int fee, boolean hasSibling) {
 
@@ -19,7 +20,7 @@ public class FeeDiscountCalculator {
         }
 
         if (hasSibling) {
-            rate += 5;
+            rate += SIBLING_RATE;
         }
 
         return (int) ((long) fee * rate / 100);
