@@ -18,9 +18,7 @@ public class BookReturnService {
 
     public void returnBook(String studentId, String bookId, int daysLate) {
 
-        if (daysLate < 0) {
-            throw new IllegalArgumentException("Days late cannot be negative");
-        }
+        validateDaysLate(daysLate);
 
         repository.markReturned(bookId);
 
@@ -31,6 +29,12 @@ public class BookReturnService {
 
             notifier.sendMessage(studentId,
                     "Late return fine: Rs. " + fine);
+        }
+    }
+
+    private void validateDaysLate(int daysLate) {
+        if (daysLate < 0) {
+            throw new IllegalArgumentException("Days late cannot be negative");
         }
     }
 }
