@@ -8,6 +8,10 @@ public class FeeDiscountCalculator {
 
     public int calculateDiscount(int fee, boolean hasSibling) {
 
+        if (fee >= 60000) {
+            return fee * 10 / 100;
+        }
+
         if (fee >= MINIMUM_FEE) {
             return fee * DISCOUNT_RATE / 100;
         }
