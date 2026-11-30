@@ -11,6 +11,10 @@ public class FeeDiscountCalculator {
 
     public int calculateDiscount(int fee, boolean hasSibling) {
 
+        if (fee < 0) {
+            throw new IllegalArgumentException("Fee cannot be negative");
+        }
+
         int rate = NO_DISCOUNT;
 
         if (fee >= HIGHER_FEE) {
