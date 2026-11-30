@@ -17,4 +17,14 @@ class FeeDiscountCalculatorTest {
     void fivePercentDiscountAt30000() {
         assertEquals(1500, calculator.calculateDiscount(30000, false));
     }
+
+    @Test
+    void fivePercentDiscountAt59999() {
+        assertEquals(2999, calculator.calculateDiscount(59999, false));
+    }
+
+    @Test
+    void tenPercentDiscountAt60000() {
+        assertEquals(6000, calculator.calculateDiscount(60000, false));
+    }
 }
