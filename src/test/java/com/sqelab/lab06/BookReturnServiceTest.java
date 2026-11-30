@@ -31,4 +31,13 @@ class BookReturnServiceTest {
         service.returnBook("S1", "B1", 0);
         verify(repository).markReturned("B1");
     }
+
+    @Test
+    void lateReturnGeneratesFineAndNotification() {
+        service.returnBook("S1", "B1", 3);
+
+        verify(repository).markReturned("B1");
+        verify(fineService).addFine("S1", 30);
+        verify(notifier).sendMessage(eq("S1"), anyString());
+    }
 }
