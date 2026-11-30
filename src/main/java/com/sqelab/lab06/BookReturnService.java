@@ -3,14 +3,28 @@ package com.sqelab.lab06;
 public class BookReturnService {
 
     private final BookRepository repository;
+    private final FineService fineService;
+    private final NotificationService notifier;
 
     public BookReturnService(BookRepository repository,
                              FineService fineService,
                              NotificationService notifier) {
         this.repository = repository;
+        this.fineService = fineService;
+        this.notifier = notifier;
     }
 
     public void returnBook(String studentId, String bookId, int daysLate) {
+
         repository.markReturned(bookId);
+
+        if (daysLate > 0) {
+            int fine = daysLate * 10;
+
+            fineService.addFine(studentId, fine);
+
+            notifier.sendMessage(studentId,
+                    "Late return fine: Rs. " + fine);
+        }
     }
 }
