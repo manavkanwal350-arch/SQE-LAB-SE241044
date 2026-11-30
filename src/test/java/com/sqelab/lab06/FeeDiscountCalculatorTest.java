@@ -42,4 +42,10 @@ class FeeDiscountCalculatorTest {
     void siblingWithHigherDiscount() {
         assertEquals(9000, calculator.calculateDiscount(60000, true));
     }
+
+    @Test
+    void negativeFeeIsRejected() {
+        assertThrows(IllegalArgumentException.class,
+                () -> calculator.calculateDiscount(-1000, false));
+    }
 }
