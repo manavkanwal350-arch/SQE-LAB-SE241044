@@ -18,6 +18,10 @@ public class BookReturnService {
 
     public void returnBook(String studentId, String bookId, int daysLate) {
 
+        if (daysLate < 0) {
+            throw new IllegalArgumentException("Days late cannot be negative");
+        }
+
         repository.markReturned(bookId);
 
         if (daysLate > 0) {
