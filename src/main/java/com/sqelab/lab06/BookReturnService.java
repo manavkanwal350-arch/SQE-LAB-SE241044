@@ -2,6 +2,8 @@ package com.sqelab.lab06;
 
 public class BookReturnService {
 
+    private static final int FINE_PER_DAY = 10;
+
     private final BookRepository repository;
     private final FineService fineService;
     private final NotificationService notifier;
@@ -19,7 +21,7 @@ public class BookReturnService {
         repository.markReturned(bookId);
 
         if (daysLate > 0) {
-            int fine = daysLate * 10;
+            int fine = daysLate * FINE_PER_DAY;
 
             fineService.addFine(studentId, fine);
 
