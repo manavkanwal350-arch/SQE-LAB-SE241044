@@ -50,4 +50,11 @@ class BookReturnServiceTest {
         verify(repository).markReturned("B1");
         verifyNoInteractions(fineService, notifier);
     }
+        @Test
+    void negativeDaysAreRejected() {
+        assertThrows(IllegalArgumentException.class,
+                () -> service.returnBook("S1", "B1", -1));
+
+        verifyNoInteractions(repository, fineService, notifier);
+    }
 }
